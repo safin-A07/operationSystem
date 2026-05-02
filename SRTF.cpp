@@ -16,19 +16,19 @@ int main() {
         p[i].rt = p[i].bt;
     }
 
-    int completed = 0, curTime = 0, minRate = 1e9, shortest = 0;
+    int completed = 0, currentTime = 0, minRate = 1e9, shortest = 0;
     bool found = false;
 
     while (completed != n) {
         for (int i = 0; i < n; i++) {
-            if (p[i].at <= curTime && p[i].rt < minRate && p[i].rt > 0) {
+            if (p[i].at <= currentTime && p[i].rt < minRate && p[i].rt > 0) {
                 minRate = p[i].rt;
                 shortest = i;
                 found = true;
             }
         }
 
-        if (!found) { curTime++; continue; }
+        if (!found) { currentTime++; continue; }
 
         p[shortest].rt--;
         minRate  = (p[shortest].rt == 0) ? 1e9 : p[shortest].rt;
@@ -36,11 +36,11 @@ int main() {
         if (p[shortest].rt == 0) {
             completed++;
             found = false;
-            p[shortest].ct = curTime + 1;
+            p[shortest].ct = currentTime + 1;
             p[shortest].tat = p[shortest].ct - p[shortest].at;
             p[shortest].wt = p[shortest].tat - p[shortest].bt;
         }
-        curTime++;
+        currentTime++;
     }
 
     cout << "\nSRTF Result:\nPID\tAT\tBT\tCT\tTAT\tWT\n";
