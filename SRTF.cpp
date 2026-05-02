@@ -16,13 +16,13 @@ int main() {
         p[i].rt = p[i].bt;
     }
 
-    int completed = 0, curTime = 0, minRT = 1e9, shortest = 0;
+    int completed = 0, curTime = 0, minRate = 1e9, shortest = 0;
     bool found = false;
 
     while (completed != n) {
         for (int i = 0; i < n; i++) {
-            if (p[i].at <= curTime && p[i].rt < minRT && p[i].rt > 0) {
-                minRT = p[i].rt;
+            if (p[i].at <= curTime && p[i].rt < minRate && p[i].rt > 0) {
+                minRate = p[i].rt;
                 shortest = i;
                 found = true;
             }
@@ -31,7 +31,7 @@ int main() {
         if (!found) { curTime++; continue; }
 
         p[shortest].rt--;
-        minRT = (p[shortest].rt == 0) ? 1e9 : p[shortest].rt;
+        minRate  = (p[shortest].rt == 0) ? 1e9 : p[shortest].rt;
 
         if (p[shortest].rt == 0) {
             completed++;
